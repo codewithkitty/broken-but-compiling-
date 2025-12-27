@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - NSS Dandeli Trip</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="place1.html">Places</a>
+                <a href="register.html">Register</a>
+            </div>
+            <a href="admin-login.html" class="admin-link active">Admin</a>
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <section class="dashboard-container">
+        <div class="dashboard-header">
+            <h1 class="section-title">Admin Dashboard</h1>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card glow-card">
+                <div class="stat-value" id="totalRegistrations">0</div>
+                <div class="stat-label">Total Registrations</div>
+            </div>
+            <div class="stat-card glow-card">
+                <div class="stat-value" id="raftingCount">0</div>
+                <div class="stat-label">Rafting Participants</div>
+            </div>
+            <div class="stat-card glow-card">
+                <div class="stat-value" id="onlinePayments">0</div>
+                <div class="stat-label">Online Payments</div>
+            </div>
+            <div class="stat-card glow-card">
+                <div class="stat-value" id="cashPayments">0</div>
+                <div class="stat-label">Cash Payments</div>
+            </div>
+            <div class="stat-card glow-card">
+                <div class="stat-value" id="totalRevenue">₹0</div>
+                <div class="stat-label">Total Revenue</div>
+            </div>
+        </div>
+
+        <!-- Export Button -->
+        <div style="text-align: right; margin-bottom: 1rem;">
+            <button class="glow-btn" id="exportBtn" style="padding: 0.7rem 1.5rem;">
+                Export to Excel
+            </button>
+        </div>
+
+        <!-- Registrations Table -->
+        <div class="table-container">
+            <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">Registration Details</h2>
+            <table id="registrationsTable">
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Parent Mobile</th>
+                        <th>Reg Number</th>
+                        <th>Department</th>
+                        <th>Year</th>
+                        <th>Section</th>
+                        <th>Rafting</th>
+                        <th>Payment</th>
+                        <th>Total Fee</th>
+                        <th>Registration Time</th>
+                    </tr>
+                </thead>
+                <tbody id="registrationsBody">
+                    <tr>
+                        <td colspan="13" style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                            No registrations yet
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 NSS Dandeli Adventure Trip. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

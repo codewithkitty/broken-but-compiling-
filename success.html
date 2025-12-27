@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful - NSS Dandeli Trip</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="place1.html">Places</a>
+                <a href="register.html">Register</a>
+            </div>
+            <a href="admin-login.html" class="admin-link">Admin</a>
+        </div>
+    </nav>
+
+    <!-- Success Message -->
+    <section class="form-container">
+        <div class="form-card" style="text-align: center; padding: 4rem 3rem;">
+            <div style="margin-bottom: 2rem;">
+                <div style="width: 120px; height: 120px; margin: 0 auto; background: linear-gradient(135deg, var(--primary-color), var(--glow-pink)); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 40px var(--glow-color); animation: successPulse 2s ease-in-out infinite;">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            </div>
+
+            <h1 class="section-title" style="margin-bottom: 1rem;">Registration Successful!</h1>
+            
+            <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem; line-height: 1.8;">
+                Thank you for registering for the NSS Dandeli Adventure Trip.<br>
+                Your registration has been confirmed and saved successfully.
+            </p>
+
+            <div class="payment-section" style="text-align: left; margin-bottom: 2rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Registration Details</h3>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>Name:</span>
+                    <span id="regName" style="font-weight: 600;">-</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>Registration Number:</span>
+                    <span id="regNumber" style="font-weight: 600;">-</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>Department:</span>
+                    <span id="regDept" style="font-weight: 600;">-</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>Total Fee Paid:</span>
+                    <span id="regFee" style="font-weight: 600; color: var(--primary-color);">-</span>
+                </div>
+            </div>
+
+            <div style="background: rgba(255, 0, 128, 0.12); padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem; border: 1px solid rgba(255, 0, 128, 0.3);">
+                <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">
+                    <strong style="color: var(--primary-color);">Important:</strong> Please check your email for confirmation details 
+                    Make sure to bring your college ID card on the day of the trip. For any queries, contact the NSS coordinator.
+                </p>
+            </div>
+
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="index.html" class="glow-btn" style="text-decoration: none;">
+                    Back to Home
+                </a>
+                <a href="place1.html" class="glow-btn" style="text-decoration: none; background: linear-gradient(135deg, var(--glow-pink), var(--accent-color));">
+                    View Trip Details
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Coordinators</h3>
+                    <p>For queries and assistance:</p>
+                    <div class="coordinator-contacts">
+                        <div class="contact-item">
+                            <span class="contact-label">Coordinator 1:</span>
+                            <a href="tel:+919876543210" class="contact-link">+91 86603 13882 </a>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Coordinator 2:</span>
+                            <a href="tel:+919876543211" class="contact-link">+91  97399 46110</a>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Coordinator 3:</span>
+                            <a href="tel:+919876543212" class="contact-link">+91 90363 23197 </a>
+                    </div>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255, 0, 128, 0.2); margin: 1.5rem 0;">
+            <p>&copy; 2025 NSS Dandeli Adventure Trip. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <style>
+        @keyframes successPulse {
+            0%, 100% {
+                box-shadow: 0 0 40px var(--glow-color);
+            }
+            50% {
+                box-shadow: 0 0 60px var(--glow-color);
+            }
+        }
+    </style>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - NSS Dandeli Trip</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="place1.html">Places</a>
+                <a href="register.html" class="active">Register</a>
+            </div>
+            <a href="admin-login.html" class="admin-link">Admin</a>
+        </div>
+    </nav>
+
+    <!-- Registration Form -->
+    <section class="form-container">
+        <div class="form-card">
+            <h1 class="section-title">Trip Registration</h1>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;">
+                Fill in your details to register for the Dandeli Adventure Trip
+            </p>
+
+
+
+            <form id="registrationForm">
+                <!-- Personal Details -->
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    <span class="error-message" id="nameError">Please enter your full name</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    <span class="error-message" id="emailError">Please enter a valid email</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number *</label>
+                    <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+                    <span class="error-message" id="mobileError">Please enter a valid 10-digit mobile number</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="parentMobile">Parent's Mobile Number *</label>
+                    <input type="tel" id="parentMobile" name="parentMobile" pattern="[0-9]{10}" placeholder="Parent's 10-digit mobile number" required>
+                    <span class="error-message" id="parentMobileError">Please enter a valid 10-digit mobile number</span>
+                </div>
+
+                <!-- Academic Details -->
+                <div class="form-group">
+                    <label for="regNumber">Reg Number *</label>
+                    <input type="text" id="regNumber" name="regNumber" placeholder="e.g., CS21001" required>
+                    <span class="error-message" id="regNumberError">Please enter your registration number</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department *</label>
+                    <select id="department" name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="BCA">BCA</option>
+                        <option value="BBA">BBA</option>
+                        <option value="BCOM">BCOM</option>
+                        <option value="BA">BA</option>
+                    </select>
+                    <span class="error-message" id="departmentError">Please select your department</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="year">Semster *</label>
+                    <select id="year" name="year" required>
+                        <option value="">Select Sem</option>
+                        <option value="2">2nd</option>
+                        <option value="4">4th</option>
+                        <option value="6">6th</option>
+                    </select>
+                    <span class="error-message" id="yearError">Please select your sem</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="section">Section *</label>
+                    <select id="section" name="section" required>
+                        <option value="">Select Section</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="E">E</option>
+                    </select>
+                    <span class="error-message" id="sectionError">Please select your section</span>
+                </div>
+
+                <!-- Rafting Activity -->
+                <div class="form-group">
+                    <label>Interested in Rafting? (Rafting Included in the base fee) *</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="rafting" value="no" checked>
+                            <span>Not Interested❎</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="rafting" value="yes">
+                            <span>Intrested✅</span>
+                        
+                    </div>
+                </div>
+
+                <!-- Fee Display -->
+                <div class="payment-section">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Fee Details</h3>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Base Trip Fee:      ₹4500</span>
+                        <span></span>
+                    </div>
+                    
+                    <hr style="border-color: rgba(0, 255, 136, 0.3); margin: 1rem 0;">
+                    <div style="display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: 600;">
+                        <span>Total Amount:</span>
+                        <span style="color: var(--primary-color);" id="totalFee">₹null</span>
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="form-group">
+                    <label>Payment Method *</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="paymentMethod" value="online" required>
+                            <span>Online Payment</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="paymentMethod" value="cash">
+                            <span>Cash Payment</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Online Payment Section --> 
+<div id="onlinePaymentSection" style="display: none;"> 
+    <div class="payment-section"> 
+        <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Scan QR Code to Pay</h3> 
+        
+        <!-- Scanner Toggle Buttons -->
+        <div class="scanner-toggle" style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 2rem;">
+            <button class="scanner-btn active" onclick="showScanner(1)" style="padding: 0.75rem 1.5rem; border: 2px solid var(--primary-color); background: var(--primary-color); color: white; border-radius: 5px; cursor: pointer; font-size: 1rem; font-weight: 600; transition: all 0.3s ease;">
+                Scanner 1
+            </button>
+            <button class="scanner-btn" onclick="showScanner(2)" style="padding: 0.75rem 1.5rem; border: 2px solid var(--primary-color); background: white; color: var(--primary-color); border-radius: 5px; cursor: pointer; font-size: 1rem; font-weight: 600; transition: all 0.3s ease;">
+                Scanner 2
+            </button>
+        </div>
+        
+        <!-- Scanner 1 Content -->
+        <div id="scanner1" class="scanner-content" style="display: block;">
+            <div class="qr-container"> 
+                <img src="scan1.jpeg" alt="Payment QR Code - Scanner 1"> 
+                <p style="margin-top: 1rem; color: var(--text-secondary);"> 
+                    Scan this QR code with any UPI app to make payment (Scanner 1)
+                </p> 
+            </div>
+        </div>
+        
+        <!-- Scanner 2 Content -->
+        <div id="scanner2" class="scanner-content" style="display: none;">
+            <div class="qr-container"> 
+                <img src="scan2.jpeg" alt="Payment QR Code - Scanner 2"> 
+                <p style="margin-top: 1rem; color: var(--text-secondary);"> 
+                    Scan this QR code with any UPI app to make payment (Scanner 2)
+                </p> 
+            </div>
+        </div>
+        
+        <div class="file-upload"> 
+            <label for="screenshot">Upload Payment Screenshot *</label> 
+            <input type="file" id="screenshot" name="screenshot" accept="image/*"> 
+            <span class="error-message" id="screenshotError">Please upload payment screenshot</span> 
+        </div> 
+    </div> 
+</div>
+                        
+
+                <!-- Cash Payment Section -->
+                <div id="cashPaymentSection" style="display: none;">
+                    <div class="payment-section">
+                        <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Cash Payment</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            Pay cash to the coordinator and enter the unique verification code provided
+                            <br>An advance payment of ₹1500 online is mandatory. Balance amount to be paid later.
+                        </p>
+                        <div class="form-group">
+                            <label for="verificationCode">Verification Code *</label>
+                            <input type="text" id="verificationCode" name="verificationCode" placeholder="Enter code from coordinator">
+                            <span class="error-message" id="codeError">Please enter the verification code</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                    Register for Trip
+                </button>
+            </form>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Coordinators</h3>
+                    <p>For queries and assistance:</p>
+                    <div class="coordinator-contacts">
+                        <div class="contact-item">
+                            <span class="contact-label">Coordinator 1:</span>
+                            <a href="tel:+919876543210" class="contact-link">+91 90363 23197</a>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Coordinator 2:</span>
+                            <a href="tel:+919876543211" class="contact-link">+91 97399 46110 </a>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Coordinator 3:</span>
+                            <a href="tel:+919876543212" class="contact-link">+91 86603 13882</a>
+                    </div>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255, 0, 128, 0.2); margin: 1.5rem 0;">
+            <p>&copy; 2025 NSS Dandeli Adventure Trip. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
